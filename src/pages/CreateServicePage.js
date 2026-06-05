@@ -32,48 +32,39 @@ function CreateServicePage() {
             </div>
 
             <div className="flex flex-col gap-2">
-              <label htmlFor="categoryName" className="text-gray-700 font-medium">Categoría</label>
-              <select
-                id="categoryName"
-                name="categoryName"
-                className="px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white"
-                required
-              >
-                <option value="" disabled selected>Selecciona una categoría</option>
-                <option value="negocios">Negocios</option>
-                <option value="tecnologia">Tecnología</option>
-                <option value="marketing">Marketing</option>
-                <option value="gestion">Gestión</option>
-                <option value="finanzas">Finanzas</option>
-                <option value="legal">Legal</option>
-                <option value="salud">Salud</option>
-                <option value="educacion">Educación</option>
-              </select>
-            </div>
-
-            <div className="flex flex-col gap-2">
-              <label htmlFor="serviceDescription" className="text-gray-700 font-medium">Descripción</label>
-              <textarea
+              <label htmlFor="serviceDescription" className="text-gray-700 font-medium">Descripción de Servicio</label>
+              <input
+                type="text"
                 id="serviceDescription"
                 name="serviceDescription"
                 placeholder="Describe detalladamente tu servicio..."
-                rows="5"
-                className="px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
+                className="px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 required
               />
             </div>
 
             <div className="flex flex-col gap-2">
-              <label htmlFor="serviceImage" className="text-gray-700 font-medium">URL de Imagen</label>
+              <label htmlFor="serviceImage" className="text-gray-700 font-medium">Imagen de Servicio</label>
               <input
-                type="url"
+                type="text"
                 id="serviceImage"
                 name="serviceImage"
                 placeholder="https://ejemplo.com/imagen.jpg"
                 className="px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 required
               />
-              <p className="text-sm text-gray-500">Ingresa la URL de una imagen para representar tu servicio</p>
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <label htmlFor="categoryName" className="text-gray-700 font-medium">Categoría</label>
+              <input
+                type="text"
+                id="categoryName"
+                name="categoryName"
+                placeholder="ej. Negocios, Tecnología, Marketing..."
+                className="px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                required
+              />
             </div>
 
             <div className="flex gap-4 pt-4">

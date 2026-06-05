@@ -4,7 +4,6 @@ import LoginPage from './pages/LoginPage';
 import ServiceView from './components/ServiceView';
 import SignUpPage from './pages/SignUpPage';
 import CreateServicePage from './pages/CreateServicePage';
-
 function App() {
   return (
     <Routes>

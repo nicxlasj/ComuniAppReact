@@ -1,8 +1,16 @@
+import { useEffect , useState} from 'react';
 import { Link } from 'react-router-dom';
+import { getItems } from '../services/servicesService'
 
 function LoginPage() {
   function onSubmit() {
   }
+  const [items, setItems] = useState([]);
+  useEffect(()=> {
+    const unsub = getItems(setItems);
+    return () => unsub();
+  }, []);
+
 
   return (
     <main className="min-h-screen flex items-center justify-center bg-gray-50">
@@ -36,10 +44,9 @@ function LoginPage() {
           </div>
 
           <button
-            type="submit"
             className="w-full py-3 px-4 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-800 focus:ring-2 focus:ring-gray-400 focus:ring-offset-2 transition-colors cursor-pointer"
           >
-            <Link to="/">Iniciar sesión</Link>
+            <Link to="/services">Iniciar sesión</Link>
           </button>
         </form>
 

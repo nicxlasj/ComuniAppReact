@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 
 function ServicesPage() {
   const [localidadesOpen, setLocalidadesOpen] = useState(false);
@@ -100,7 +101,7 @@ function ServicesPage() {
             </div>
           </div>
           <div className="flex items-center gap-3 relative">
-            <button onClick={() => toggleDropdown('userMenu')} onBlur={closeDropdowns} className="flex items-center gap-2 hover:bg-gray-100 p-2 -m-2 rounded-lg transition">
+            <button onClick={() => toggleDropdown('userMenu')} onBlur={() => setTimeout(closeDropdowns, 150)} className="flex items-center gap-2 hover:bg-gray-100 p-2 -m-2 rounded-lg transition">
               <span className="text-gray-700 font-medium">Juan Pérez</span>
               <svg className="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
             </button>
@@ -110,7 +111,7 @@ function ServicesPage() {
                 {userMenuOptions.map((option) => (
                   <li key={option}>
                     {option === 'Publicar un servicio' ? (
-                      <a href="/create-service" className="block px-4 py-2 hover:bg-gray-100 text-gray-700">{option}</a>
+                        <Link to="/save-service" className="block px-4 py-2 hover:bg-gray-100 text-gray-700">{option}</Link>
                     ) : (
                       <a href="/" className="block px-4 py-2 hover:bg-gray-100 text-gray-700">{option}</a>
                     )}
