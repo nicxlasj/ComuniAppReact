@@ -5,11 +5,6 @@ import { getItems } from '../services/servicesService'
 function LoginPage() {
   function onSubmit() {
   }
-  const [items, setItems] = useState([]);
-  useEffect(()=> {
-    const unsub = getItems(setItems);
-    return () => unsub();
-  }, []);
 
 
   return (

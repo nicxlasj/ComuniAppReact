@@ -1,10 +1,16 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { getItems } from '../services/servicesService';
 import { Link } from 'react-router-dom';
 
 function ServicesPage() {
   const [localidadesOpen, setLocalidadesOpen] = useState(false);
   const [categoriasOpen, setCategoriasOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
+    const [items, setItems] = useState([]);
+    useEffect(()=> {
+      const unsub = getItems(setItems);
+      return () => unsub();
+    }, []);
 
   const userMenuOptions = [
     'Publicar un servicio',
@@ -178,6 +184,20 @@ function ServicesPage() {
               <span className="inline-block bg-green-600 text-white text-sm px-3 py-1 rounded-full mb-3 w-fit">Finanzas</span>
               <p className="text-gray-600 leading-relaxed">Servicios contables completos para mantener tus finanzas en orden. Manejamos contabilidad, declaraciones de impuestos, nóminas y análisis financiero para que puedas enfocarte en hacer crecer tu negocio con tranquilidad.</p>
             </div>
+          </div>
+          <div>
+            {items.map(item=> (
+              <div className="bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col md:flex-row border border-gray-100 hover:shadow-2xl transition delay-75 duration-300 ease-in-out hover:-translate-y-3">
+                <div className="w-72 h-full flex-shrink-0">
+                  <img src={item.img_ser} alt="Contabilidad y Finanzas" className="w-full h-full object-cover cursor-pointer" />
+                </div>
+                <div className="p-6 flex flex-col justify-center">
+                  <h2 className="text-2xl font-semibold text-gray-800 mb-3"><strong>{item.nom_ser}</strong></h2>
+                  <span className="inline-block bg-green-600 text-white text-sm px-3 py-1 rounded-full mb-3 w-fit">{item.ide_cat}</span>
+                  <p className="text-gray-600 leading-relaxed">{item.des_ser}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </main>

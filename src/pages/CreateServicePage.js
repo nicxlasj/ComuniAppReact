@@ -1,10 +1,29 @@
 import { useState } from 'react';
-
+import { createItem } from '../services/servicesService';
+import { Link } from 'react-router-dom';
 function CreateServicePage() {
+  const [createServiceObj, setCreateServiceObj] = useState({
+    serviceName: '',
+    serviceDescription: '',
+    serviceImage: '',
+    categoryName: ''
+  });
   const [showModal, setShowModal] = useState(false);
+
+  function handleChange(e) {
+    const { name, value } = e.target;
+    setCreateServiceObj({ ...createServiceObj, [name]: value });
+  }
 
   function onSubmit(event) {
     event.preventDefault();
+    let sendObj = {
+      'des_ser': createServiceObj.serviceDescription,
+      'ide_cat': createServiceObj.categoryName,
+      'nom_ser': createServiceObj.serviceName,
+      'img_ser': createServiceObj.serviceImage
+    };
+    createItem(sendObj);
     setShowModal(true);
   }
 
@@ -26,6 +45,8 @@ function CreateServicePage() {
                 id="serviceName"
                 name="serviceName"
                 placeholder="ej. Consultoría Empresarial"
+                value={createServiceObj.serviceName}
+                onChange={handleChange}
                 className="px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 required
               />
@@ -38,6 +59,8 @@ function CreateServicePage() {
                 id="serviceDescription"
                 name="serviceDescription"
                 placeholder="Describe detalladamente tu servicio..."
+                value={createServiceObj.serviceDescription}
+                onChange={handleChange}
                 className="px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 required
               />
@@ -50,6 +73,8 @@ function CreateServicePage() {
                 id="serviceImage"
                 name="serviceImage"
                 placeholder="https://ejemplo.com/imagen.jpg"
+                value={createServiceObj.serviceImage}
+                onChange={handleChange}
                 className="px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 required
               />
@@ -62,6 +87,8 @@ function CreateServicePage() {
                 id="categoryName"
                 name="categoryName"
                 placeholder="ej. Negocios, Tecnología, Marketing..."
+                value={createServiceObj.categoryName}
+                onChange={handleChange}
                 className="px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 required
               />
@@ -78,7 +105,8 @@ function CreateServicePage() {
                 type="reset"
                 className="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-100 transition font-medium"
               >
-                Limpiar
+                <Link to='/services'>Volver al Home</Link>
+                
               </button>
             </div>
           </div>
